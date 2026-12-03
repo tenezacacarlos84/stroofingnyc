@@ -153,10 +153,10 @@
   <section class="hero" aria-label="ST Roofing — roofing contractor in the Bronx and NYC">
     <div class="hero-media">
       <img class="hero-poster" src="shingle-drone-poster-20261024.jpg" alt="Drone view of a completed shingle roof replacement by ST Roofing in New York" fetchpriority="high" width="1920" height="1080">
-      <video class="hero-video" id="heroVideo" preload="none" poster="shingle-drone-poster-20261024.jpg" playsinline loop muted hidden>
+      <video class="hero-video" id="heroVideo" preload="metadata" poster="shingle-drone-poster-20261024.jpg" playsinline loop muted>
         <source src="shingle-drone-hero-20261024.mp4" type="video/mp4">
       </video>
-      <button class="hero-play" id="heroPlay" type="button" aria-label="Play drone video of an ST Roofing project">
+      <button class="hero-play" id="heroPlay" type="button" aria-label="Play drone video of an ST Roofing project" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         Watch our work
       </button>
@@ -571,17 +571,23 @@
 </div>
 
 <script>
-  // Click-to-play hero video (nothing loads until the visitor asks for it)
+  // Autoplay hero video (muted + inline, so browsers allow it). If autoplay
+  // is blocked or the visitor prefers reduced motion, show the play button.
   (function () {
     var btn = document.getElementById('heroPlay');
     var video = document.getElementById('heroVideo');
     var poster = document.querySelector('.hero-poster');
-    if (!btn || !video) return;
-    btn.addEventListener('click', function () {
-      video.hidden = false;
+    if (!video) return;
+    function showVideo() { if (poster) poster.hidden = true; if (btn) btn.hidden = true; }
+    video.addEventListener('playing', showVideo);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { if (btn) btn.hidden = false; });
+    } else if (btn) { btn.hidden = false; }
+    if (btn) btn.addEventListener('click', function () {
       video.setAttribute('controls', '');
-      if (poster) poster.hidden = true;
-      btn.hidden = true;
+      showVideo();
       video.play();
     });
   })();
