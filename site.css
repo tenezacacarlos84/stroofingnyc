@@ -82,7 +82,7 @@ p{margin:0 0 1em}
 .topbar-hours{color:#cfe0f0;text-decoration:none}
 .topbar-hours:hover{text-decoration:underline}
 .topbar-wa{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600}
-.topbar-wa svg{width:16px;height:16px;fill:#25d366}
+.topbar-wa svg{width:18px;height:18px;flex:none}
 
 /* ---------- Header ---------- */
 .site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
