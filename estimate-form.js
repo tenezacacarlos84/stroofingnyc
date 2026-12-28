@@ -1,0 +1,46 @@
+(function () {
+  'use strict';
+  var form = document.querySelector('.estimate-form');
+  if (!form || !window.fetch || !window.AbortController) return;
+  var button = form.querySelector('button[type="submit"]');
+  var status = document.getElementById('estimate-status');
+  var help = document.getElementById('estimate-help');
+  var label = button.textContent;
+  var busy = false;
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (busy || !form.reportValidity()) return;
+    if (form.elements._honey.value) return;
+    busy = true;
+    button.disabled = true;
+    button.textContent = 'Sending request…';
+    form.setAttribute('aria-busy', 'true');
+    status.hidden = false;
+    status.textContent = 'Sending your request. Please wait…';
+    help.hidden = true;
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+    try {
+      var response = await fetch('https://formsubmit.co/ajax/stwaterprofing94@gmail.com', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Request failed');
+      var result = await response.json();
+      if (result.success !== true && result.success !== 'true') throw new Error('Not accepted');
+      status.textContent = 'Your request was accepted. Opening the confirmation page…';
+      window.location.assign('https://stroofingnyc.com/thank-you.html');
+    } catch (error) {
+      status.textContent = 'We could not confirm your request. Your details are still here. Please contact us using the options below before submitting again.';
+      help.hidden = false;
+      busy = false;
+      button.disabled = false;
+      button.textContent = label;
+    } finally {
+      clearTimeout(timer);
+      form.removeAttribute('aria-busy');
+    }
+  });
+})();

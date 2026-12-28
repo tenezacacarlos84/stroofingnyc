@@ -221,6 +221,8 @@
           </label>
         </div>
         <button class="btn btn-accent btn-lg" type="submit">Request my free estimate →</button>
+        <p id="estimate-status" role="status" aria-live="polite" hidden></p>
+        <p id="estimate-help" hidden>Need help? <a href="https://wa.me/13478580693">Contact us on WhatsApp</a> or <a href="tel:+13478580693">call (347) 858-0693</a>.</p>
         <p class="consent">By sending, you agree that ST Roofing may contact you about this project. FormSubmit delivers your request to our email. <a href="privacy.html">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -633,5 +635,6 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 </script>
+<script src="estimate-form.js" defer></script>
 </body>
 </html>
