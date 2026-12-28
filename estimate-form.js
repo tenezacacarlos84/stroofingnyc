@@ -30,8 +30,11 @@
       if (!response.ok) throw new Error('Request failed');
       var result = await response.json();
       if (result.success !== true && result.success !== 'true') throw new Error('Not accepted');
-      status.textContent = 'Your request was accepted. Opening the confirmation page…';
-      window.location.assign('https://stroofingnyc.com/thank-you.html');
+      button.textContent = '✓ Request sent';
+      status.textContent = '✓ Request sent successfully! Thank you for contacting ST Roofing. We will contact you about your estimate. You do not need to submit again.';
+      status.style.cssText = 'padding:16px;border:2px solid #16703b;border-radius:8px;background:#edf9f0;color:#14532d;font-weight:600;';
+      status.setAttribute('tabindex', '-1');
+      status.focus();
     } catch (error) {
       status.textContent = 'We could not confirm your request. Your details are still here. Please contact us using the options below before submitting again.';
       help.hidden = false;
